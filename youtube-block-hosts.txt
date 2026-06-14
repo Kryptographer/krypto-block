@@ -1,0 +1,51 @@
+# ============================================================
+# Full YouTube Block List (hosts / adlist format)
+# For Pi-hole on Raspberry Pi — blocks web + apps
+# (Android, iOS/tvOS, smart TV, Chromecast, game consoles)
+#
+# Import: Pi-hole admin > Lists > add as a local/remote adlist,
+# or place on the Pi and serve via file:// , then `pihole -g`.
+#
+# NOTE: exact-domain lists CANNOT catch the randomized video
+# CDN hosts (rN---sn-xxxx.googlevideo.com). You MUST also add
+# the regex filters (separate file) for a complete block.
+# ============================================================
+
+# --- Core site / app entry points ---
+0.0.0.0 youtube.com
+0.0.0.0 www.youtube.com
+0.0.0.0 m.youtube.com
+0.0.0.0 music.youtube.com
+0.0.0.0 tv.youtube.com
+0.0.0.0 gaming.youtube.com
+0.0.0.0 studio.youtube.com
+0.0.0.0 youtubekids.com
+0.0.0.0 www.youtubekids.com
+0.0.0.0 youtu.be
+0.0.0.0 youtube-nocookie.com
+0.0.0.0 www.youtube-nocookie.com
+
+# --- THE critical app API (InnerTube) — kills the apps' feed ---
+0.0.0.0 youtubei.googleapis.com
+0.0.0.0 youtube.googleapis.com
+
+# --- Internal Google routing aliases the apps fall back to ---
+0.0.0.0 youtubei.l.google.com
+0.0.0.0 youtube-ui.l.google.com
+0.0.0.0 wide-youtube.l.google.com
+0.0.0.0 yt-video-upload.l.google.com
+
+# --- Thumbnails, avatars, static assets (apps + web) ---
+0.0.0.0 i.ytimg.com
+0.0.0.0 s.ytimg.com
+0.0.0.0 ytimg.com
+0.0.0.0 i9.ytimg.com
+0.0.0.0 yt3.ggpht.com
+0.0.0.0 yt4.ggpht.com
+0.0.0.0 ggpht.com
+0.0.0.0 lh3.ggpht.com
+
+# --- Video stream CDN (also add the regex file!) ---
+0.0.0.0 googlevideo.com
+0.0.0.0 manifest.googlevideo.com
+0.0.0.0 redirector.googlevideo.com
