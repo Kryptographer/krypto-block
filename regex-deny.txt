@@ -1,0 +1,21 @@
+# ================================================================
+#  TRACKER RegEx DENY filters for Pi-hole
+#  Catches tracking domains by keyword pattern that slip past lists.
+#  Add: Domains > RegEx filter > Add to blocklist (one per line)
+#  CLI: pihole --regex '^(.+[-_.])??ads?[0-9]*[-_.]'
+#
+#  NOTE: a few of these are commented out because they're known
+#  to break podcasts/CDNs. Enable only if you'll monitor logs.
+# ================================================================
+
+^(.+[-_.])??adse?rv(er?|ice)?s?[0-9]*[-_.]
+^(.+[-_.])??telemetry[-_.]
+^(.+[-_.])??tracki?n?g?[0-9]*[-_.]
+^(.+[-_.])??analytics?[-_.]
+^(.+[-_.])??beacons?[0-9]*[-_.]
+^(.+[-_.])??pixels?[-_.]
+^(.+[-_.])??metrics?[-_.]
+^(.+[-_.])??doubleclick[-_.]
+^(.+[-_.])??adservice[-_.]
+# ^(.+[-_.])??counters?[0-9]*[-_.]      # can break some podcasts
+# ^(.+[-_.])??stat[s]?[0-9]*[-_.]       # can break legit CDNs

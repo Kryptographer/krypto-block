@@ -1,0 +1,67 @@
+# ================================================================
+#  EXHAUSTIVE AD / SPYWARE / TRACKER STACK for Pi-hole (2026)
+#  Subscription URLs — Pi-hole pulls & auto-updates these.
+#  Add via:  Pi-hole admin > Lists > paste URL > Add
+#  Then run: pihole -g   (or it updates on schedule)
+#
+#  STRATEGY (per current expert consensus):
+#   - ONE Hagezi "Multi" tier as the foundation (pick your
+#     aggression level below — do NOT add more than one Multi)
+#   - Hagezi TIF for malware/phishing/threat intel
+#   - A malware list from a DIFFERENT source (defense in depth)
+#   - The DoH/VPN/Proxy bypass list (stops devices escaping you)
+#   - Native OS-telemetry lists (smart TV / phone spyware)
+# ================================================================
+
+# ---------------------------------------------------------------
+# STEP 1 — FOUNDATION: pick EXACTLY ONE of these Multi tiers
+# (uncomment one line; more aggressive = more blocked + more
+#  occasional whitelisting needed)
+# ---------------------------------------------------------------
+# LIGHT      — minimal breakage, lightest coverage
+# https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/light.txt
+
+# NORMAL     — best "set & forget" for a typical home  <-- recommended start
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/multi.txt
+
+# PRO        — power users; extended coverage, rare whitelisting
+# https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/pro.txt
+
+# PRO++      — for resolvers where you CAN'T allowlist; very aggressive
+# https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/pro.plus.txt
+
+# ULTIMATE   — maximum; expect to babysit logs & whitelist
+# https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/ultimate.txt
+
+# ---------------------------------------------------------------
+# STEP 2 — THREAT INTELLIGENCE (malware / phishing / C2 / cryptojacking)
+# ---------------------------------------------------------------
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/tif.txt
+
+# ---------------------------------------------------------------
+# STEP 3 — MALWARE from DIFFERENT sources (catches what Hagezi hasn't yet)
+# ---------------------------------------------------------------
+https://urlhaus.abuse.ch/downloads/hostfile/
+https://blocklistproject.github.io/Lists/alt-version/malware-nl.txt
+https://phishing.army/download/phishing_army_blocklist_extended.txt
+
+# ---------------------------------------------------------------
+# STEP 4 — ANTI-BYPASS: block DoH / DNS-over-HTTPS / VPN / proxy
+# escape routes (this is what stops phones & browsers ignoring
+# your Pi-hole — the #1 reason blocks "don't work")
+# ---------------------------------------------------------------
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/doh-vpn-proxy-bypass.txt
+
+# ---------------------------------------------------------------
+# STEP 5 — NATIVE OS / DEVICE SPYWARE & TELEMETRY
+# (smart TVs, phones, OS phoning home — add only those you own)
+# ---------------------------------------------------------------
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/native.apple.txt
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/native.winoffice.txt
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/native.amazon.txt
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/native.samsung.txt
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/native.lgwebos.txt
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/native.roku.txt
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/native.tiktok.extended.txt
+# Optional extras: native.huawei.txt, native.xiaomi.txt,
+# native.oppo-realme.txt, native.vivo.txt

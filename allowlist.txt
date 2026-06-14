@@ -1,0 +1,20 @@
+# ================================================================
+#  ALLOWLIST (whitelist) — stops the aggressive stack from
+#  breaking common things. Add: Domains > Exact allow (or CLI:
+#  pihole allow <domain>). Remove any you DON'T want allowed.
+# ================================================================
+# --- App stores / push / updates ---
+clients2.google.com
+clients4.google.com
+android.clients.google.com
+gateway.icloud.com
+# --- Auth / SSO / payments (breakage hotspots) ---
+accounts.google.com
+login.microsoftonline.com
+appleid.apple.com
+# --- Comms (Teams/Outlook/etc telemetry overlaps with function) ---
+outlook.office365.com
+teams.microsoft.com
+# --- Shopping / order tracking (Hagezi referral overlap) ---
+links.duckduckgo.com
+# --- Smart-home / casting that native lists sometimes catch ---
