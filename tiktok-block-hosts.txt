@@ -1,0 +1,45 @@
+# ============================================================
+# Full TikTok Block List (hosts / adlist format)
+# For Pi-hole on Raspberry Pi — blocks web + apps
+# (Android, iOS, smart TV / tablet apps)
+#
+# Import: Pi-hole admin > Lists > add as adlist, then `pihole -g`
+#
+# NOTE: TikTok app API + CDN hosts are RANDOMIZED
+# (api16-normal-...tiktokv.com, v19-...tiktokcdn.com).
+# Exact entries alone will leak — ALSO add the regex file.
+# ============================================================
+
+# --- Core site / short links ---
+0.0.0.0 tiktok.com
+0.0.0.0 www.tiktok.com
+0.0.0.0 m.tiktok.com
+0.0.0.0 vm.tiktok.com
+0.0.0.0 vt.tiktok.com
+0.0.0.0 t.tiktok.com
+0.0.0.0 tiktokv.us
+0.0.0.0 musical.ly
+0.0.0.0 www.musical.ly
+
+# --- THE critical app API domain (ByteDance InnerTube equiv) ---
+0.0.0.0 api.tiktok.com
+0.0.0.0 api2.tiktok.com
+0.0.0.0 api-h2.tiktok.com
+0.0.0.0 tiktokv.com
+0.0.0.0 api.tiktokv.com
+0.0.0.0 log.tiktokv.com
+0.0.0.0 mon.tiktokv.com
+
+# --- Content / video CDN ---
+0.0.0.0 tiktokcdn.com
+0.0.0.0 tiktokcdn-us.com
+0.0.0.0 p16-tiktokcdn-com.akamaized.net
+0.0.0.0 ttwstatic.com
+0.0.0.0 sf16-website-login.neutral.ttwstatic.com
+
+# --- ByteDance backend infra used by the app ---
+0.0.0.0 byteoversea.com
+0.0.0.0 ibytedtos.com
+0.0.0.0 ibyteimg.com
+0.0.0.0 ttlivecdn.com
+0.0.0.0 pangle.io
